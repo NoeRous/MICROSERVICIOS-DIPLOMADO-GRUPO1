@@ -1,0 +1,130 @@
+{
+	"info": {
+		"_postman_id": "68917874-97c9-4df7-9c50-294351eb7f41",
+		"name": "Zone_Personal",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "20043874"
+	},
+	"item": [
+		{
+			"name": "ContractServices",
+			"item": [
+				{
+					"name": "Prepare Contract Services",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"patientId\": 1,\r\n    \"contractStartDate\": \"2025-10-28T00:00:00\",\r\n    \"contractEndDate\": \"2025-11-28T00:00:00\",\r\n    \"services\": [\r\n        {\r\n            \"serviceId\": \"1d572cf0-fb21-404c-8fac-b0b4c6e53522\",\r\n            \"quantity\": 1\r\n        },\r\n        {\r\n            \"serviceId\": \"c9e67002-5935-4841-a0b1-bce97447e02a\",\r\n            \"quantity\": 1\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8440/v1/contract-services/contracts",
+							"host": [
+								"localhost"
+							],
+							"port": "8440",
+							"path": [
+								"v1",
+								"contract-services",
+								"contracts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Healtcheck",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8440/v1/contract-services/contracts/healthcheck",
+							"host": [
+								"localhost"
+							],
+							"port": "8440",
+							"path": [
+								"v1",
+								"contract-services",
+								"contracts",
+								"healthcheck"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Contract Service",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "localhost:8440/v1/contract-services/contracts/:contractId/cancellations",
+							"host": [
+								"localhost"
+							],
+							"port": "8440",
+							"path": [
+								"v1",
+								"contract-services",
+								"contracts",
+								":contractId",
+								"cancellations"
+							],
+							"variable": [
+								{
+									"key": "contractId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Pay Contract Service",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"contractId\": 30,\r\n    \"invoiceFullName\": \"Fatima Daza Ressini\",\r\n    \"invoiceIdentifyDocument\": \"5634238\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8440/v1/contract-services/contracts/:contractId/payments",
+							"host": [
+								"localhost"
+							],
+							"port": "8440",
+							"path": [
+								"v1",
+								"contract-services",
+								"contracts",
+								":contractId",
+								"payments"
+							],
+							"variable": [
+								{
+									"key": "contractId",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,32 @@
+
+services:
+  planesalimentacion:
+    image: paulmelgar/planesalimentacion:latest
+    container_name: planesalimentacion
+    ports:
+      - "7239:7239"
+    environment:
+      - DB_HOST=db-server
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASS=postgres
+      - DB_NAME=planesalimentaciondb
+    depends_on:
+      - db-server
+    restart: always
+
+  db-server:
+    image: postgres:16
+    container_name: db-server
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=planesalimentaciondb
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - postgresql-data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  postgresql-data:

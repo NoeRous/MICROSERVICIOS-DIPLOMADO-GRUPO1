@@ -1,0 +1,5 @@
+include:
+  - path: ./contractServices/docker-compose.yml
+  - path: ./delivery/docker-compose.yml
+  - path: ./mealsPlan/docker-compose.yml
+  - path: ./nutritional/docker-compose.yml

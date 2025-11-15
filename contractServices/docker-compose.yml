@@ -1,0 +1,29 @@
+services:
+  database-server:
+    image: postgres:16
+    environment:
+      - POSTGRES_PASSWORD=Postgres2!
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./contract_services_init.sql:/docker-entrypoint-initdb.d/contract_services_init.sql
+    ports:
+      - 10001:5432
+
+  database-migration:
+    image: fernando1983mn/database_contract_services:1.0.0
+    build: .
+    ports:
+      - 8080:8080
+    depends_on:
+      - database-server
+
+  contract_services:
+    image: fernando1983mn/contract_services:1.0.1
+    build: .
+    ports:
+      - 8440:8440
+    depends_on:
+      - database-migration
+
+volumes:
+  db-data:
