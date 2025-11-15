@@ -15,4 +15,4 @@ Descripción de los microservicios:
 Lanzar los microservicios:
 - `docker compose up -d` -> en la raíz
 
----Nota: No se pudo unir el resto. Cada uno mandará por su cuenta. Disculpas por ello.
+
